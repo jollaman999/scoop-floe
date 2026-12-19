@@ -1,0 +1,20 @@
+name: test
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  install:
+    runs-on: windows-latest
+    steps:
+      - name: Install Scoop
+        shell: pwsh
+        run: |
+          iex "& {$(irm get.scoop.sh)} -RunAsAdmin"
+          Join-Path (Resolve-Path ~).Path "scoop\shims" >> $Env:GITHUB_PATH
+      - name: Install Floe from this bucket
+        shell: pwsh
+        run: |
+          scoop bucket add floe https://github.com/jollaman999/scoop-floe
+          scoop install floe
+          floe --version
